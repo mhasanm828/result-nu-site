@@ -48,3 +48,4 @@ repo-তে push করলেই Vercel নিজে নিজে নতুন �
 | `queue-stats.json` | পরিসংখ্যানের সারাংশ |
 | `result_nu_queue_stats.py` | ডাটা তোলার স্ক্রিপ্ট |
 | `middleware.js` | পাসওয়ার্ড সুরক্ষা (Vercel Edge) |
+<!-- deploy trigger: 2026-12-12 15:34 Asia/Dhaka (SITE_PASSWORD env applied) -->
