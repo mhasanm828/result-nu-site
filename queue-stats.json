@@ -1,10 +1,11 @@
 {
   "site_total": 453,
   "rows_collected": 453,
-  "done": 184,
+  "done": 185,
   "pending": 258,
-  "students_extracted": 19746,
+  "students_extracted": 19809,
   "distinct_colleges": 138,
+  "done_with_token": 185,
   "by_college": {
     "JOYPURHAT GOVT. COLLEGE": 31,
     "KUSHTIA GOVT. COLLEGE": 25,
@@ -146,7 +147,7 @@
     "RANGPUR MODEL COLLEGE": 1
   },
   "done_by_college": {
-    "JOYPURHAT GOVT. COLLEGE": 25,
+    "JOYPURHAT GOVT. COLLEGE": 26,
     "KURIGRAM GOVT. COLLEGE": 21,
     "KUSHTIA GOVT. COLLEGE": 17,
     "NARSINGDI GOVT. COLLEGE": 12,
@@ -235,7 +236,7 @@
     "PHYSICS": 25,
     "BOTANY": 24,
     "BENGALI": 24,
-    "ISLAMIC HISTORY &amp; CULTURE": 23,
+    "ISLAMIC HISTORY & CULTURE": 23,
     "ZOOLOGY": 21,
     "PHILOSOPHY": 16,
     "HISTORY": 12,
@@ -243,8 +244,8 @@
     "B.A": 8,
     "B.S.S": 6,
     "SOCIOLOGY": 6,
-    "GEOGRAPHY &amp; ENVIRONMENT": 5,
-    "FINANCE &amp; BANKING": 5,
+    "GEOGRAPHY & ENVIRONMENT": 5,
+    "FINANCE & BANKING": 5,
     "ISLAMIC STUDIES": 4,
     "MARKETING": 4,
     "B.B.S": 4,
