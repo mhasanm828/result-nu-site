@@ -6,8 +6,11 @@ result-nu.site collage-portal queue stats
 - Shows: total requests, done (তৈরি) vs pending (অপেক্ষায়),
   total students extracted, per-college / per-exam / per-department counts
 - For every DONE request, looks up its token via the portal's own
-  status.php lock-check (same call the submit form makes) and builds the
-  direct track/download link: .../collage-portal/track.php?t=<token>
+  status.php lock-check (same call the submit form makes) and builds:
+    track_url = .../collage-portal/track.php?t=<token>  (status page)
+    pdf_url   = .../collage-portal/doc.php?t=<token>&f=pdf
+                (TRUE direct PDF download — the same link the track
+                page's own download button points to)
 - Saves queue-data.csv and queue-stats.json next to this script
 
 Run:  python3 result_nu_queue_stats.py
@@ -28,6 +31,7 @@ BASE = "https://result-nu.site/collage-portal/queue.php"
 PORTAL = "https://result-nu.site/collage-portal/"
 STATUS_API = "https://result-nu.site/collage-portal/status.php"
 TRACK = "https://result-nu.site/collage-portal/track.php?t="
+DOC_PDF = "https://result-nu.site/collage-portal/doc.php?t={token}&f=pdf"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; queue-stats/1.0)"}
 BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 
@@ -86,6 +90,7 @@ def parse_rows(html):
                 "time": cells[4],
                 "token": "",
                 "track_url": "",
+                "pdf_url": "",
             })
     return rows
 
@@ -179,6 +184,7 @@ def add_tokens(session, rows):
             cache[key] = token
         r["token"] = cache[key]
         r["track_url"] = TRACK + cache[key] if cache[key] else ""
+        r["pdf_url"] = DOC_PDF.format(token=cache[key]) if cache[key] else ""
         if cache[key]:
             found += 1
         if i % 50 == 0:
@@ -249,7 +255,7 @@ def main():
     with open(here / "queue-data.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=["college", "department", "exam",
                                           "status", "time", "token",
-                                          "track_url"])
+                                          "track_url", "pdf_url"])
         w.writeheader()
         w.writerows(all_rows)
     stats = {
@@ -260,6 +266,7 @@ def main():
         "students_extracted": students,
         "distinct_colleges": len(by_college),
         "done_with_token": with_token,
+        "done_with_pdf": with_token,
         "by_college": dict(by_college.most_common()),
         "done_by_college": dict(done_by_college.most_common()),
         "by_exam": dict(by_exam.most_common()),
